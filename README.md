@@ -205,7 +205,7 @@ Two restricted ClickHouse accounts enforce least privilege: `vigil_writer` (the 
 
 ## Modules
 
-Total claimed: **21 points** (14 required, the rest counts as bonus).
+Total claimed: **23 points** (14 required, the rest counts as bonus).
 
 | # | Module | Type | Pts | Member(s) |
 |---|---|---|---|---|
@@ -222,7 +222,8 @@ Total claimed: **21 points** (14 required, the rest counts as bonus).
 | 11 | Data and Analytics: advanced analytics dashboard | Major | 2 | Reda, El Amrani |
 | 12 | Module of choice: custom telemetry ingestion pipeline | Major | 2 | Ismail |
 | 13 | Web: support for additional browsers | Minor | 1 | Reda |
-| | **Total** | | **21** | |
+| 14 | Web: public API for database access | Major | 2 | El Amrani |
+| | **Total** | | **23** | |
 
 ### 1. Frameworks for frontend and backend (Major)
 - **Why:** a frontend framework and a backend framework give us routing, state, security and validation without reinventing them.
@@ -300,6 +301,18 @@ Total claimed: **21 points** (14 required, the rest counts as bonus).
   - **Firefox** keeps its own certificate store. If it still warns about the certificate after the CA is trusted by the system, import `vigil-ca.crt` in Settings > Privacy & Security > Certificates > View Certificates > Authorities.
   - **Firefox** on desktop doesn't offer to install Vigil as an app, so the PWA install is only available in Chrome, Edge and Safari. Everything else works the same.
   - **Safari** uses the macOS keychain, so trusting the CA as shown in the Instructions is enough.
+
+### 14. Public API for database access (Major)
+
+External clients can read alert history, manage alert rules and update notifications over HTTPS. Send the API key in the `Authorization: ApiKey <key>` header. Requests authenticated with the key inherit the backing account’s permissions. API key requests from the same IP share a limit of 10 requests per minute across all endpoints and methods. Exceeding the limit returns `429 Too Many Requests`.
+
+| Method | Endpoint | Operation | Required role |
+|---|---|---|---|
+| GET | `/api/alerts` | List alert history | Viewer or admin |
+| GET | `/api/alerts/rules` | List alert rules | Viewer or admin |
+| POST | `/api/alerts/rules` | Create an alert rule | Admin |
+| PUT | `/api/alerts/notifications/{id}?seen=true` | Mark a notification as seen (use `false` for unseen) | Viewer or admin |
+| DELETE | `/api/alerts/rules/{id}` | Delete an alert rule | Admin |
 
 ## Individual Contributions
 
